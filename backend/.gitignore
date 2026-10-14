@@ -10,9 +10,9 @@ __pycache__/
 *.pyd
 .Python
 
-# Trained models (bade files)
-models/
-*.joblib
+# ML binary models only
+backend/models/*.joblib
+backend/models/*.pkl
 
 # IDE files
 .vscode/

@@ -186,15 +186,9 @@ export default function RiskAnalyzer() {
         </p>
       </div>
 
-      <div className="flex gap-3 items-start bg-blue-50 border border-blue-100 rounded-xl p-4">
-        <Info size={19} className="text-blue-600 mt-0.5 shrink-0" />
-        <div>
-          <p className="text-sm font-semibold text-blue-800">Frontend Prediction Demo</p>
-          <p className="text-xs text-blue-700 mt-1">
-            Current prediction uses local frontend logic. The actual ML model can be connected later through the backend API.
-          </p>
-        </div>
-      </div>
+      <div className="bg-indigo-50 border border-indigo-100 rounded-lg px-4 py-3 text-sm text-indigo-800">
+  Prediction runs on backend ML model (Random Forest) via API.
+</div>
 
       <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
         <h3 className="text-sm font-semibold text-slate-700 mb-4">Project Information</h3>
