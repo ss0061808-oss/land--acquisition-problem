@@ -1,5 +1,4 @@
-const API_BASE = 'http://127.0.0.1:8000'
-
+const API_BASE = 'https://land-acquisition-problem-2.onrender.com'
 async function request(path, options = {}) {
   const token = localStorage.getItem('token')
   const headers = {
