@@ -1,8 +1,11 @@
-import CreateProject from './pages/CreateProject'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout'
 import Landing from './pages/Landing'
-import Login from './pages/Login'
+import LoginAdmin from './pages/LoginAdmin'
+import LoginOfficer from './pages/LoginOfficer'
+import LoginField from './pages/LoginField'
+import RegisterRole from './pages/RegisterRole'
+import ForgotPassword from './pages/ForgotPassword'
 import Dashboard from './pages/Dashboard'
 import RiskAnalyzer from './pages/RiskAnalyzer'
 import GeographicView from './pages/GeographicView'
@@ -12,10 +15,13 @@ import Recommendations from './pages/Recommendations'
 import Reports from './pages/Reports'
 import DataManagement from './pages/DataManagement'
 import MLModel from './pages/MLModel'
+import Help from './pages/Help'
+import Profile from './pages/Profile'
+import NotFound from './pages/NotFound'
 
 function ProtectedRoute({ children }) {
   if (localStorage.getItem('isLoggedIn') !== 'true') {
-    return <Navigate to="/login" replace />
+    return <Navigate to="/" replace />
   }
   return children
 }
@@ -23,11 +29,15 @@ function ProtectedRoute({ children }) {
 export default function App() {
   return (
     <Routes>
-      {/* Public */}
       <Route path="/" element={<Landing />} />
-      <Route path="/login" element={<Login />} />
+      <Route path="/login/admin" element={<LoginAdmin />} />
+      <Route path="/login/officer" element={<LoginOfficer />} />
+      <Route path="/login/field" element={<LoginField />} />
+      <Route path="/login" element={<Navigate to="/login/officer" replace />} />
+      <Route path="/register/:roleKey" element={<RegisterRole />} />
+      <Route path="/register" element={<Navigate to="/register/officer" replace />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
 
-      {/* Protected app shell */}
       <Route
         element={
           <ProtectedRoute>
@@ -44,10 +54,11 @@ export default function App() {
         <Route path="/reports" element={<Reports />} />
         <Route path="/data" element={<DataManagement />} />
         <Route path="/ml" element={<MLModel />} />
-        <Route path="/create-project" element={<CreateProject />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/profile" element={<Profile />} />
       </Route>
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }

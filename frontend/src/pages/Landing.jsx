@@ -1,133 +1,172 @@
 import { Link } from 'react-router-dom'
-import { Activity, Shield, Brain, Map, BarChart3, ArrowRight } from 'lucide-react'
+import {
+  Shield,
+  FolderKanban,
+  ClipboardList,
+  Brain,
+  Map,
+  BarChart3,
+  ArrowRight,
+  Building2,
+} from 'lucide-react'
 
-const features = [
+const roles = [
   {
-    icon: Brain,
-    title: 'AI Risk Prediction',
-    desc: 'Early warning for land acquisition delays using project indicators and ML scoring.',
-  },
-  {
-    icon: Map,
-    title: 'GIS Intelligence',
-    desc: 'State-wise risk views to prioritise high-delay districts and corridors.',
-  },
-  {
-    icon: BarChart3,
-    title: 'Executive Dashboard',
-    desc: 'Portfolio metrics, high-risk alerts and intervention recommendations.',
-  },
-  {
+    title: 'Administrator',
+    desc: 'System control, data management, ML model, full project lifecycle including delete.',
+    login: '/login/admin',
+    register: '/register/admin',
+    color: 'bg-slate-900 hover:bg-slate-800',
     icon: Shield,
-    title: 'Decision Support',
-    desc: 'Role-based access for field users and administrators.',
+  },
+  {
+    title: 'Project Officer',
+    desc: 'Register new land acquisition projects, run delay prediction, monitor GIS risk.',
+    login: '/login/officer',
+    register: '/register/officer',
+    color: 'bg-blue-900 hover:bg-blue-800',
+    icon: FolderKanban,
+  },
+  {
+    title: 'Field Officer',
+    desc: 'Submit stage progress and field updates; view assigned recommendations.',
+    login: '/login/field',
+    register: '/register/field',
+    color: 'bg-amber-800 hover:bg-amber-700',
+    icon: ClipboardList,
   },
 ]
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Top bar */}
-      <header className="bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center">
-              <Activity className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="font-bold text-slate-800 text-sm">LA Predict</div>
-              <div className="text-[11px] text-slate-400">SIH 2026 · SIH26017</div>
-            </div>
+    <div className="min-h-screen bg-slate-100 flex flex-col">
+      {/* Top government bar */}
+      <div className="bg-slate-900 text-slate-200 text-[11px]">
+        <div className="max-w-6xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+          <span>Government Decision Support · Land Acquisition Monitoring</span>
+          <span>SIH 2026 · Problem Statement SIH26017</span>
+        </div>
+      </div>
+
+      {/* Tricolor strip */}
+      <div className="h-1.5 flex">
+        <div className="flex-1 bg-orange-500" />
+        <div className="flex-1 bg-white border-y border-slate-200" />
+        <div className="flex-1 bg-green-700" />
+      </div>
+
+      <header className="bg-white border-b border-slate-200 shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center gap-4">
+          <div className="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center border-2 border-amber-500">
+            <Building2 className="w-6 h-6 text-amber-400" />
           </div>
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
-          >
-            Login
-            <ArrowRight size={16} />
-          </Link>
+          <div>
+            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              Predictive Analytics System
+            </div>
+            <h1 className="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+              Land Acquisition Delay Predictor
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Early warning support under RFCTLARR Act, 2013 · Demo portal for SIH
+            </p>
+          </div>
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 py-16 md:py-24">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold text-indigo-600 uppercase tracking-wider mb-3">
-            Government Decision Support System
-          </p>
-          <h1 className="text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
-            Land Acquisition Delay{' '}
-            <span className="text-indigo-600">Predictive Analytics</span>
-          </h1>
-          <p className="mt-5 text-base md:text-lg text-slate-600 leading-relaxed">
-            AI-powered early warning and intervention workflow for projects under the
-            RFCTLARR Act 2013 — detect delay risk, prioritise actions, and support
-            district and state monitoring.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
-            >
-              Login to Dashboard
-              <ArrowRight size={18} />
-            </Link>
-            <a
-              href="#features"
-              className="inline-flex items-center gap-2 border border-slate-300 text-slate-700 hover:bg-white font-semibold px-6 py-3 rounded-lg transition-colors"
-            >
-              View Features
-            </a>
-          </div>
-          <p className="mt-4 text-xs text-slate-400">
-            Demo access: Admin (admin / admin123) · User (user / user123)
-          </p>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="features" className="bg-white border-y border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 py-14">
-          <h2 className="text-xl font-bold text-slate-800 mb-8">Platform capabilities</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {features.map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                className="rounded-xl border border-slate-200 p-5 bg-slate-50/50 hover:bg-white hover:shadow-sm transition-all"
-              >
-                <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center mb-3">
-                  <Icon size={20} className="text-indigo-600" />
-                </div>
-                <h3 className="text-sm font-semibold text-slate-800">{title}</h3>
-                <p className="text-xs text-slate-500 mt-2 leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="max-w-6xl mx-auto px-4 py-14">
-        <div className="rounded-2xl bg-indigo-600 text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div>
-            <h2 className="text-xl font-bold">Ready to monitor acquisition risk?</h2>
-            <p className="text-indigo-100 text-sm mt-2">
-              Sign in as Admin or Field User to open the executive dashboard.
+      <main className="flex-1">
+        <section className="max-w-6xl mx-auto px-4 py-10">
+          <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-sm">
+            <p className="text-xs font-bold text-blue-900 uppercase tracking-wider mb-2">
+              Official portal access
             </p>
-          </div>
-          <Link
-            to="/login"
-            className="inline-flex items-center justify-center gap-2 bg-white text-indigo-700 font-semibold px-6 py-3 rounded-lg hover:bg-indigo-50 transition-colors shrink-0"
-          >
-            Go to Login
-            <ArrowRight size={18} />
-          </Link>
-        </div>
-      </section>
+            <h2 className="text-2xl font-bold text-slate-900 max-w-2xl">
+              Role-based monitoring of land acquisition delays
+            </h2>
+            <p className="mt-3 text-sm text-slate-600 max-w-2xl leading-relaxed">
+              This system assists officers in identifying high-risk land acquisition cases,
+              recommending interventions, and tracking stage-wise progress. Select your
+              designated role to continue. Unauthorized access is prohibited.
+            </p>
 
-      <footer className="border-t border-slate-200 py-6">
-        <div className="max-w-6xl mx-auto px-4 text-center text-xs text-slate-400">
-          LA Predict · Smart India Hackathon 2026 · Prototype for demonstration
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+              {roles.map((r) => {
+                const Icon = r.icon
+                return (
+                  <div
+                    key={r.title}
+                    className="border border-slate-200 rounded-lg p-5 bg-slate-50 flex flex-col"
+                  >
+                    <div className="w-10 h-10 rounded bg-white border border-slate-200 flex items-center justify-center mb-3">
+                      <Icon className="w-5 h-5 text-slate-800" />
+                    </div>
+                    <h3 className="font-bold text-slate-900 text-sm">{r.title}</h3>
+                    <p className="text-xs text-slate-600 mt-2 flex-1 leading-relaxed">{r.desc}</p>
+                    <div className="mt-4 space-y-2">
+                      <Link
+                        to={r.login}
+                        className={`${r.color} text-white text-sm font-semibold py-2.5 rounded text-center flex items-center justify-center gap-1`}
+                      >
+                        Secure Login <ArrowRight size={14} />
+                      </Link>
+                      <Link
+                        to={r.register}
+                        className="block text-center text-xs font-medium text-blue-900 hover:underline py-1"
+                      >
+                        Register new {r.title.toLowerCase()} account
+                      </Link>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="mt-6 border border-slate-200 bg-slate-50 rounded p-4 text-xs text-slate-600">
+              <p className="font-bold text-slate-800 mb-1">Demo credentials (evaluation only)</p>
+              <p>Administrator — admin / admin123</p>
+              <p>Project Officer — officer / officer123</p>
+              <p>Field Officer — field / field123</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-slate-200 bg-white">
+          <div className="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="flex gap-3">
+              <Brain className="text-blue-900 shrink-0" size={22} />
+              <div>
+                <p className="text-sm font-bold text-slate-900">AI-based risk scoring</p>
+                <p className="text-xs text-slate-500 mt-1">
+                  Delay probability and factor importance for each project.
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <Map className="text-blue-900 shrink-0" size={22} />
+              <div>
+                <p className="text-sm font-bold text-slate-900">Geographic risk view</p>
+                <p className="text-xs text-slate-500 mt-1">
+                  State-wise distribution of high-risk acquisition cases.
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <BarChart3 className="text-blue-900 shrink-0" size={22} />
+              <div>
+                <p className="text-sm font-bold text-slate-900">Executive dashboard</p>
+                <p className="text-xs text-slate-500 mt-1">
+                  Critical alerts and priority intervention queue for officers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-slate-900 text-slate-400 text-xs">
+        <div className="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:justify-between gap-2">
+          <p>© SIH 2026 · Team ZENFLUX · Land Acquisition Delay Predictive Analytics</p>
+          <p>For demonstration / evaluation · Not a live production government deployment</p>
         </div>
       </footer>
     </div>
