@@ -13,6 +13,11 @@ import {
   Activity,
   HelpCircle,
   User,
+  Users,
+  Star,
+  ClipboardList,
+  UserCog,
+  X,
 } from 'lucide-react'
 
 const allNavItems = [
@@ -25,8 +30,13 @@ const allNavItems = [
   { to: '/reports', icon: FileText, label: 'Reports', roles: ['admin', 'project_officer'] },
   { to: '/data', icon: Database, label: 'Data Management', roles: ['admin'] },
   { to: '/ml', icon: Cpu, label: 'ML Model', roles: ['admin'] },
+  { to: '/team', icon: Users, label: 'Team', roles: ['admin', 'project_officer'] },
   { to: '/profile', icon: User, label: 'My Profile', roles: ['admin', 'project_officer', 'field_officer'] },
   { to: '/help', icon: HelpCircle, label: 'Help', roles: ['admin', 'project_officer', 'field_officer'] },
+  { to: '/watchlist', icon: Star, label: 'Watchlist', roles: ['admin', 'project_officer', 'field_officer'] },
+  { to: '/briefing', icon: ClipboardList, label: 'Briefing', roles: ['admin', 'project_officer', 'field_officer'] },
+  { to: '/users', icon: UserCog, label: 'Manage Users', roles: ['admin'] },
+  
 ]
 
 const ROLE_LABEL = {
@@ -35,7 +45,7 @@ const ROLE_LABEL = {
   field_officer: 'Field Officer',
 }
 
-export default function Sidebar() {
+export default function Sidebar({ mobileOpen = false, onNavigate }) {
   const navigate = useNavigate()
   const role = localStorage.getItem('role') || 'field_officer'
   const name = localStorage.getItem('userName') || 'User'
@@ -49,9 +59,18 @@ export default function Sidebar() {
     navigate('/', { replace: true })
   }
 
+  const linkClick = () => {
+    if (onNavigate) onNavigate()
+  }
+
   return (
-    <aside className="w-64 h-screen bg-sidebar text-slate-300 flex flex-col fixed left-0 top-0 z-40 overflow-hidden">
-      <div className="shrink-0 px-5 py-4 border-b border-slate-700/50">
+    <aside
+      className={`w-64 h-screen bg-sidebar text-slate-300 flex flex-col fixed left-0 top-0 z-50 overflow-hidden transition-transform duration-200
+        md:translate-x-0
+        ${mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+      `}
+    >
+      <div className="shrink-0 px-5 py-4 border-b border-slate-700/50 flex items-start justify-between gap-2">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-full bg-slate-950 border-2 border-amber-500 flex items-center justify-center">
             <Activity className="w-4 h-4 text-amber-400" />
@@ -61,6 +80,9 @@ export default function Sidebar() {
             <div className="text-[10px] text-slate-400">Gov decision support · SIH26017</div>
           </div>
         </div>
+        <button type="button" className="md:hidden p-1 text-slate-400" onClick={onNavigate} aria-label="Close">
+          <X size={18} />
+        </button>
       </div>
 
       <div className="shrink-0 px-4 py-3">
@@ -75,6 +97,7 @@ export default function Sidebar() {
           <NavLink
             key={to}
             to={to}
+            onClick={linkClick}
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
                 isActive
