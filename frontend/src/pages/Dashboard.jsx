@@ -1,36 +1,16 @@
 import { Link } from 'react-router-dom'
 import {
-  PieChart,
-  Pie,
-  Cell,
-  ResponsiveContainer,
-  Tooltip,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
+  PieChart, Pie, Cell, ResponsiveContainer, Tooltip,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid,
 } from 'recharts'
 import {
-  FolderOpen,
-  ShieldAlert,
-  AlertTriangle,
-  CheckCircle,
-  TrendingUp,
-  Clock,
-  Brain,
-  ArrowRight,
-  Lightbulb,
-  Database,
+  FolderOpen, ShieldAlert, AlertTriangle, CheckCircle,
+  TrendingUp, Clock, Brain, ArrowRight, Lightbulb,
+  ClipboardList, Map, Activity,
 } from 'lucide-react'
 
 const STATS = {
-  total: 1200,
-  high: 33,
-  medium: 492,
-  low: 675,
-  avgRisk: 33.7,
-  avgDelayDays: 48,
+  total: 1200, high: 33, medium: 492, low: 675, avgRisk: 33.7, avgDelayDays: 48,
 }
 
 const RISK_DIST = [
@@ -46,8 +26,6 @@ const STATE_RISK = [
   { state: 'Uttar Pradesh', high: 3 },
   { state: 'Rajasthan', high: 3 },
   { state: 'Odisha', high: 3 },
-  { state: 'Kerala', high: 2 },
-  { state: 'Karnataka', high: 2 },
 ]
 
 const ALERTS = [
@@ -77,84 +55,22 @@ const ALERTS = [
   },
 ]
 
-const HIGH_RISK_TABLE = [
-  {
-    id: 'LA-RJ-2023-0123',
-    name: 'Airport Project - Jaipur',
-    state: 'Rajasthan',
-    district: 'Jaipur',
-    stage: 'Award',
-    score: 69.8,
-    legal: 3,
-    court: 1,
-    comp: 42,
-    days: 149,
-    families: 210,
-  },
-  {
-    id: 'LA-BR-2020-0048',
-    name: 'Railway Project - Patna',
-    state: 'Bihar',
-    district: 'Patna',
-    stage: 'Possession',
-    score: 58.2,
-    legal: 2,
-    court: 2,
-    comp: 55,
-    days: 180,
-    families: 320,
-  },
-  {
-    id: 'LA-WB-2020-0036',
-    name: 'Highway Project - Howrah',
-    state: 'West Bengal',
-    district: 'Howrah',
-    stage: 'Possession',
-    score: 56.8,
-    legal: 2,
-    court: 1,
-    comp: 48,
-    days: 165,
-    families: 185,
-  },
-  {
-    id: 'LA-MP-2021-0089',
-    name: 'Power Plant - Singrauli',
-    state: 'Madhya Pradesh',
-    district: 'Singrauli',
-    stage: 'Award',
-    score: 61.4,
-    legal: 4,
-    court: 2,
-    comp: 35,
-    days: 200,
-    families: 450,
-  },
-  {
-    id: 'LA-UP-2022-0156',
-    name: 'Industrial Corridor - Noida',
-    state: 'Uttar Pradesh',
-    district: 'Gautam Buddha Nagar',
-    stage: 'Declaration',
-    score: 54.1,
-    legal: 1,
-    court: 1,
-    comp: 60,
-    days: 120,
-    families: 280,
-  },
+const FIELD_TASKS = [
+  { id: 'LA-BR-2020-0048', name: 'Railway Project - Patna', task: 'Update possession progress', stage: 'Possession', progress: 55 },
+  { id: 'LA-WB-2020-0036', name: 'Highway Project - Howrah', task: 'Field verification of parcels', stage: 'Possession', progress: 48 },
+  { id: 'LA-RJ-2023-0123', name: 'Airport Project - Jaipur', task: 'Submit site photos / remarks', stage: 'Award', progress: 40 },
 ]
 
 function StatCard({ title, value, subtitle, icon: Icon, accent }) {
   return (
-    <div className="bg-white rounded-lg border border-slate-200 p-5 shadow-sm">
+    <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-xs font-medium text-slate-500">{title}</p>
-          <p className={`text-2xl font-bold mt-1 ${accent || 'text-slate-900'}`}>{value}</p>
+          <p className={`text-2xl font-bold mt-1 ${accent || 'text-slate-800'}`}>{value}</p>
           {subtitle && <p className="text-[11px] text-slate-400 mt-1">{subtitle}</p>}
         </div>
-        <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-500">
+        <div className="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center text-slate-500">
           <Icon size={20} />
         </div>
       </div>
@@ -162,78 +78,30 @@ function StatCard({ title, value, subtitle, icon: Icon, accent }) {
   )
 }
 
-export default function Dashboard() {
-  const userName = localStorage.getItem('userName') || 'Officer'
-  const role = localStorage.getItem('role') || 'field_officer'
-
-  const roleTitle =
-    role === 'admin'
-      ? 'Administrator Dashboard'
-      : role === 'project_officer'
-        ? 'Project Officer Dashboard'
-        : 'Field Officer Dashboard'
-
-  const roleHint =
-    role === 'admin'
-      ? 'Full system access — data, ML, monitoring, all modules.'
-      : role === 'project_officer'
-        ? 'Add projects, run AI prediction, track high-risk cases.'
-        : 'Update project progress and view assigned recommendations.'
-
-  const isStaff = role === 'admin' || role === 'project_officer'
-
+function AdminDashboard({ name }) {
   return (
     <div className="space-y-6">
-      {/* Official header card — matches Landing style */}
-      <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold text-blue-900 uppercase tracking-wider">
-              Executive overview · Official dashboard
-            </p>
-            <h1 className="text-xl font-bold text-slate-900 mt-1">{roleTitle}</h1>
-            <p className="text-sm text-slate-600 mt-1">
-              Welcome, <span className="font-semibold text-slate-800">{userName}</span>. {roleHint}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {isStaff && (
-              <Link
-                to="/prediction"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-900 text-white px-3 py-2 rounded-lg hover:bg-slate-800"
-              >
-                <Brain size={14} />
-                Run AI Prediction
-              </Link>
-            )}
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold border border-slate-200 bg-white text-slate-700 px-3 py-2 rounded-lg hover:bg-slate-50"
-            >
-              <FolderOpen size={14} />
-              {role === 'field_officer' ? 'Update Projects' : 'All Projects'}
-            </Link>
-            <Link
-              to="/recommendations"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold border border-slate-200 bg-white text-slate-700 px-3 py-2 rounded-lg hover:bg-slate-50"
-            >
-              <Lightbulb size={14} />
-              Actions
-            </Link>
-            {role === 'admin' && (
-              <Link
-                to="/data"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold border border-slate-200 bg-white text-slate-700 px-3 py-2 rounded-lg hover:bg-slate-50"
-              >
-                <Database size={14} />
-                Data
-              </Link>
-            )}
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold text-[#000080] uppercase tracking-wider">Administrator dashboard</p>
+          <h1 className="text-xl font-bold text-slate-900 mt-1">Welcome, {name}</h1>
+          <p className="text-sm text-slate-500 mt-1">
+            Full system access — users, data, ML, monitoring, all modules.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/users" className="text-xs font-semibold bg-[#000080] text-white px-3 py-2 rounded-lg">
+            Manage Users
+          </Link>
+          <Link to="/data" className="text-xs font-semibold border border-slate-200 bg-white px-3 py-2 rounded-lg">
+            Data
+          </Link>
+          <Link to="/ml" className="text-xs font-semibold border border-slate-200 bg-white px-3 py-2 rounded-lg">
+            ML Model
+          </Link>
         </div>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
         <StatCard title="Total Projects" value={STATS.total} subtitle="Portfolio size" icon={FolderOpen} />
         <StatCard title="High Risk" value={STATS.high} subtitle="Need intervention" icon={ShieldAlert} accent="text-red-600" />
@@ -243,147 +111,205 @@ export default function Dashboard() {
         <StatCard title="Avg Delay Days" value={STATS.avgDelayDays} subtitle="Estimated lag" icon={Clock} />
       </div>
 
-      {/* Charts — Admin & Officer only */}
-      {isStaff && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="bg-white rounded-lg border border-slate-200 p-5 shadow-sm">
-            <h3 className="text-sm font-semibold text-slate-800 mb-4">Risk Distribution</h3>
-            <div className="h-56">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={RISK_DIST}
-                    dataKey="value"
-                    nameKey="name"
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={55}
-                    outerRadius={80}
-                    paddingAngle={3}
-                  >
-                    {RISK_DIST.map((entry) => (
-                      <Cell key={entry.name} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="flex justify-center gap-4 mt-2">
-              {RISK_DIST.map((d) => (
-                <div key={d.name} className="flex items-center gap-1.5 text-xs text-slate-600">
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: d.color }} />
-                  {d.name} ({d.value})
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-white rounded-lg border border-slate-200 p-5 shadow-sm">
-            <h3 className="text-sm font-semibold text-slate-800 mb-4">High-Risk Projects by State</h3>
-            <div className="h-56">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={STATE_RISK} layout="vertical" margin={{ left: 10, right: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                  <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
-                  <YAxis type="category" dataKey="state" width={100} tick={{ fontSize: 11 }} />
-                  <Tooltip />
-                  <Bar dataKey="high" fill="#ef4444" radius={[0, 4, 4, 0]} name="High risk" />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+      <div className="grid lg:grid-cols-2 gap-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <p className="text-sm font-semibold text-slate-800 mb-3">Risk distribution</p>
+          <div className="h-56">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie data={RISK_DIST} dataKey="value" nameKey="name" innerRadius={50} outerRadius={80}>
+                  {RISK_DIST.map((e) => (
+                    <Cell key={e.name} fill={e.color} />
+                  ))}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </ResponsiveContainer>
           </div>
         </div>
-      )}
-
-      {/* Critical alerts */}
-      <div className="bg-white rounded-lg border border-slate-200 p-5 shadow-sm">
-        <div className="flex items-center gap-2 mb-4">
-          <span className="w-2 h-2 rounded-full bg-red-500" />
-          <h3 className="text-sm font-semibold text-slate-800">Critical Alerts</h3>
-          <span className="text-xs text-slate-400 ml-auto">Priority intervention queue</span>
-        </div>
-        <div className="space-y-3">
-          {ALERTS.map((a) => (
-            <div
-              key={a.id}
-              className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-lg bg-red-50/50 border border-red-100"
-            >
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-500">{a.id}</span>
-                  <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold">
-                    Score {a.score}
-                  </span>
-                  <span className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">{a.stage}</span>
-                </div>
-                <p className="text-sm font-medium text-slate-800 mt-1">{a.name}</p>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  {a.state} · {a.reason}
-                </p>
-              </div>
-              {isStaff && (
-                <Link
-                  to="/prediction"
-                  className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-blue-900 hover:underline"
-                >
-                  Analyze
-                  <ArrowRight size={12} />
-                </Link>
-              )}
-            </div>
-          ))}
+        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <p className="text-sm font-semibold text-slate-800 mb-3">High-risk by state</p>
+          <div className="h-56">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={STATE_RISK} layout="vertical" margin={{ left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis type="number" />
+                <YAxis type="category" dataKey="state" width={100} tick={{ fontSize: 11 }} />
+                <Tooltip />
+                <Bar dataKey="high" fill="#ef4444" radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
       </div>
 
-      {/* High-risk table */}
-      <div className="bg-white rounded-lg border border-slate-200 p-5 shadow-sm overflow-x-auto">
-        <div className="flex items-center gap-2 mb-4">
-          <span className="w-2 h-2 rounded-full bg-red-500" />
-          <h3 className="text-sm font-semibold text-slate-800">High-Risk Projects</h3>
-          <Link to="/projects" className="text-xs text-blue-900 font-medium ml-auto hover:underline">
-            View all →
-          </Link>
+      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+        <div className="px-4 py-3 border-b bg-slate-50 flex items-center justify-between">
+          <p className="text-sm font-semibold text-slate-800">Critical alerts</p>
+          <Link to="/users" className="text-xs font-semibold text-[#000080]">User controls →</Link>
         </div>
-        <table className="w-full text-sm min-w-[900px]">
-          <thead>
-            <tr className="border-b border-slate-200 text-left text-[11px] text-slate-500 uppercase tracking-wide">
-              <th className="pb-2.5 font-semibold pr-3">Project ID</th>
-              <th className="pb-2.5 font-semibold pr-3">Project Name</th>
-              <th className="pb-2.5 font-semibold pr-3">State</th>
-              <th className="pb-2.5 font-semibold pr-3">District</th>
-              <th className="pb-2.5 font-semibold pr-3">Stage</th>
-              <th className="pb-2.5 font-semibold pr-3">Risk Score</th>
-              <th className="pb-2.5 font-semibold pr-3">Legal</th>
-              <th className="pb-2.5 font-semibold pr-3">Court</th>
-              <th className="pb-2.5 font-semibold pr-3">Comp %</th>
-              <th className="pb-2.5 font-semibold pr-3">Days</th>
-              <th className="pb-2.5 font-semibold">Families</th>
-            </tr>
-          </thead>
-          <tbody>
-            {HIGH_RISK_TABLE.map((r) => (
-              <tr key={r.id} className="border-b border-slate-100 hover:bg-slate-50">
-                <td className="py-2.5 pr-3 font-medium text-slate-700 whitespace-nowrap">{r.id}</td>
-                <td className="py-2.5 pr-3 text-slate-700">{r.name}</td>
-                <td className="py-2.5 pr-3 text-slate-600">{r.state}</td>
-                <td className="py-2.5 pr-3 text-slate-600">{r.district}</td>
-                <td className="py-2.5 pr-3">
-                  <span className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">{r.stage}</span>
-                </td>
-                <td className="py-2.5 pr-3">
-                  <span className="font-semibold text-red-600">{r.score}</span>
-                </td>
-                <td className="py-2.5 pr-3 text-slate-600">{r.legal}</td>
-                <td className="py-2.5 pr-3 text-slate-600">{r.court}</td>
-                <td className="py-2.5 pr-3 text-slate-600">{r.comp}%</td>
-                <td className="py-2.5 pr-3 text-slate-600">{r.days}</td>
-                <td className="py-2.5 text-slate-600">{r.families}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="divide-y">
+          {ALERTS.map((a) => (
+            <li key={a.id} className="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2">
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-slate-800">{a.name}</p>
+                <p className="text-xs text-slate-500">{a.id} · {a.stage} · score {a.score}</p>
+                <p className="text-xs text-slate-500 mt-1">{a.reason}</p>
+              </div>
+              <Link to={`/projects/${a.id}`} className="text-xs font-semibold text-[#000080]">Analyze →</Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )
+}
+
+function OfficerDashboard({ name }) {
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Project Officer dashboard</p>
+          <h1 className="text-xl font-bold text-slate-900 mt-1">Welcome, {name}</h1>
+          <p className="text-sm text-slate-500 mt-1">
+            Add projects, run AI prediction, track high-risk cases. (No user admin / ML training)
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/projects" className="text-xs font-semibold bg-emerald-700 text-white px-3 py-2 rounded-lg">
+            Projects
+          </Link>
+          <Link to="/prediction" className="text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-800 px-3 py-2 rounded-lg">
+            Run AI Prediction
+          </Link>
+          <Link to="/gis" className="text-xs font-semibold border border-slate-200 bg-white px-3 py-2 rounded-lg">
+            GIS Map
+          </Link>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <StatCard title="Portfolio" value={STATS.total} subtitle="Visible projects" icon={FolderOpen} />
+        <StatCard title="High risk" value={STATS.high} subtitle="Your focus queue" icon={ShieldAlert} accent="text-red-600" />
+        <StatCard title="Avg risk" value={STATS.avgRisk} subtitle="Score" icon={TrendingUp} />
+        <StatCard title="Avg delay" value={STATS.avgDelayDays} subtitle="Days" icon={Clock} />
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-4">
+        <div className="bg-white border border-emerald-100 rounded-xl p-4 shadow-sm">
+          <p className="text-sm font-semibold text-slate-800 mb-2">Today — officer actions</p>
+          <ul className="space-y-2 text-sm text-slate-600">
+            <li className="flex items-center gap-2"><Brain size={14} className="text-emerald-600" /> Refresh AI scores on high-risk files</li>
+            <li className="flex items-center gap-2"><FolderOpen size={14} className="text-emerald-600" /> Create / update project records</li>
+            <li className="flex items-center gap-2"><Map size={14} className="text-emerald-600" /> Review GIS risk clusters</li>
+            <li className="flex items-center gap-2"><Lightbulb size={14} className="text-emerald-600" /> Apply recommendations</li>
+          </ul>
+        </div>
+        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <p className="text-sm font-semibold text-slate-800 mb-3">Risk mix</p>
+          <div className="h-48">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie data={RISK_DIST} dataKey="value" nameKey="name" innerRadius={45} outerRadius={70}>
+                  {RISK_DIST.map((e) => (
+                    <Cell key={e.name} fill={e.color} />
+                  ))}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+        <div className="px-4 py-3 border-b bg-emerald-50 flex items-center justify-between">
+          <p className="text-sm font-semibold text-slate-800">High-risk queue</p>
+          <Link to="/projects" className="text-xs font-semibold text-emerald-700">All projects →</Link>
+        </div>
+        <ul className="divide-y">
+          {ALERTS.map((a) => (
+            <li key={a.id} className="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2">
+              <div className="flex-1">
+                <p className="text-sm font-semibold">{a.name}</p>
+                <p className="text-xs text-slate-500">{a.id} · {a.stage} · {a.score}</p>
+              </div>
+              <Link to={`/projects/${a.id}`} className="text-xs font-semibold text-emerald-700 inline-flex items-center gap-1">
+                Open <ArrowRight size={12} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+function FieldDashboard({ name }) {
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold text-amber-700 uppercase tracking-wider">Field Officer dashboard</p>
+          <h1 className="text-xl font-bold text-slate-900 mt-1">Welcome, {name}</h1>
+          <p className="text-sm text-slate-500 mt-1">
+            Update stage progress and field remarks. Account is issued by Administrator only.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/projects" className="text-xs font-semibold bg-amber-600 text-white px-3 py-2 rounded-lg">
+            My projects
+          </Link>
+          <Link to="/briefing" className="text-xs font-semibold border border-amber-200 bg-amber-50 text-amber-900 px-3 py-2 rounded-lg">
+            Daily briefing
+          </Link>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+        <StatCard title="Assigned updates" value={FIELD_TASKS.length} subtitle="Pending field tasks" icon={ClipboardList} accent="text-amber-700" />
+        <StatCard title="High risk nearby" value={STATS.high} subtitle="Portfolio context" icon={AlertTriangle} accent="text-red-600" />
+        <StatCard title="AI monitoring" value="On" subtitle="System status" icon={Activity} accent="text-emerald-600" />
+      </div>
+
+      <div className="bg-white border border-amber-100 rounded-xl shadow-sm overflow-hidden">
+        <div className="px-4 py-3 border-b bg-amber-50">
+          <p className="text-sm font-semibold text-slate-800">Today&apos;s field tasks</p>
+          <p className="text-xs text-slate-500">Open project → Update progress / stage / remarks</p>
+        </div>
+        <ul className="divide-y">
+          {FIELD_TASKS.map((t) => (
+            <li key={t.id} className="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2">
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-slate-800">{t.name}</p>
+                <p className="text-xs text-slate-500">{t.id} · {t.stage} · progress {t.progress}%</p>
+                <p className="text-xs text-amber-800 mt-1 font-medium">{t.task}</p>
+              </div>
+              <Link to="/projects" className="text-xs font-semibold bg-amber-600 text-white px-3 py-1.5 rounded-lg">
+                Update
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-600">
+        <p className="font-semibold text-slate-800 mb-1">Field access</p>
+        <p className="text-xs">
+          You cannot create accounts or manage users. For login issues contact Administrator.
+          Modules like Data Management and ML Model are admin-only.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+export default function Dashboard() {
+  const role = localStorage.getItem('role') || 'field_officer'
+  const name = localStorage.getItem('userName') || 'User'
+
+  if (role === 'admin') return <AdminDashboard name={name} />
+  if (role === 'project_officer') return <OfficerDashboard name={name} />
+  return <FieldDashboard name={name} />
 }

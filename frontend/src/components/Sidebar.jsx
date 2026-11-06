@@ -12,11 +12,8 @@ import {
   LogOut,
   Activity,
   HelpCircle,
-  User,
-  Users,
-  Star,
-  ClipboardList,
   UserCog,
+  Users,
   X,
 } from 'lucide-react'
 
@@ -28,15 +25,11 @@ const allNavItems = [
   { to: '/analytics', icon: BarChart3, label: 'Analytics', roles: ['admin', 'project_officer'] },
   { to: '/recommendations', icon: Lightbulb, label: 'Recommendations', roles: ['admin', 'project_officer', 'field_officer'] },
   { to: '/reports', icon: FileText, label: 'Reports', roles: ['admin', 'project_officer'] },
+  { to: '/users', icon: UserCog, label: 'Manage Users', roles: ['admin'] },
   { to: '/data', icon: Database, label: 'Data Management', roles: ['admin'] },
   { to: '/ml', icon: Cpu, label: 'ML Model', roles: ['admin'] },
-  { to: '/team', icon: Users, label: 'Team', roles: ['admin', 'project_officer'] },
-  { to: '/profile', icon: User, label: 'My Profile', roles: ['admin', 'project_officer', 'field_officer'] },
+  { to: '/team', icon: Users, label: 'Team', roles: ['admin'] },
   { to: '/help', icon: HelpCircle, label: 'Help', roles: ['admin', 'project_officer', 'field_officer'] },
-  { to: '/watchlist', icon: Star, label: 'Watchlist', roles: ['admin', 'project_officer', 'field_officer'] },
-  { to: '/briefing', icon: ClipboardList, label: 'Briefing', roles: ['admin', 'project_officer', 'field_officer'] },
-  { to: '/users', icon: UserCog, label: 'Manage Users', roles: ['admin'] },
-  
 ]
 
 const ROLE_LABEL = {
@@ -56,23 +49,18 @@ export default function Sidebar({ mobileOpen = false, onNavigate }) {
     ;['isLoggedIn', 'role', 'userName', 'username', 'access_token'].forEach((k) =>
       localStorage.removeItem(k)
     )
-    navigate('/', { replace: true })
-  }
-
-  const linkClick = () => {
-    if (onNavigate) onNavigate()
+    navigate('/login', { replace: true })
   }
 
   return (
     <aside
-      className={`w-64 h-screen bg-sidebar text-slate-300 flex flex-col fixed left-0 top-0 z-50 overflow-hidden transition-transform duration-200
-        md:translate-x-0
-        ${mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
-      `}
+      className={`fixed inset-y-0 left-0 z-50 w-64 bg-sidebar border-r border-slate-800 flex flex-col transform transition-transform duration-200 md:translate-x-0 ${
+        mobileOpen ? 'translate-x-0' : '-translate-x-full'
+      }`}
     >
-      <div className="shrink-0 px-5 py-4 border-b border-slate-700/50 flex items-start justify-between gap-2">
+      <div className="shrink-0 px-4 py-4 border-b border-slate-700/50 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-slate-950 border-2 border-amber-500 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-lg bg-slate-900 border-2 border-amber-500 flex items-center justify-center">
             <Activity className="w-4 h-4 text-amber-400" />
           </div>
           <div>
@@ -97,7 +85,7 @@ export default function Sidebar({ mobileOpen = false, onNavigate }) {
           <NavLink
             key={to}
             to={to}
-            onClick={linkClick}
+            onClick={() => onNavigate && onNavigate()}
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
                 isActive
